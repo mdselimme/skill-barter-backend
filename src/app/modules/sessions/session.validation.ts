@@ -1,4 +1,5 @@
 import z from "zod";
+import { SessionStatus } from "../../../../generated/prisma";
 
 
 //add session validation
@@ -24,7 +25,16 @@ const addTeacherToSessionZodSchema = z.object({
     }),
 });
 
+// session status update validation
+const updateSessionStatusZodSchema = z.object({
+    status: z.enum(
+        Object.values(SessionStatus),
+        "Status must be one of the following: " + Object.values(SessionStatus).join(", ")
+    )
+});
+
 export const SessionValidation = {
     addSessionZodSchema,
-    addTeacherToSessionZodSchema
+    addTeacherToSessionZodSchema,
+    updateSessionStatusZodSchema
 }

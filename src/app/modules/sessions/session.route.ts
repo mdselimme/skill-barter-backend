@@ -20,7 +20,14 @@ router.patch("/teacher/add/:id",
     checkAuth(UserRole.USER),
     validateZodSchema(SessionValidation.addTeacherToSessionZodSchema),
     SessionController.addTeacherToSession
-)
+);
+
+// session status update route
+router.patch("/update-status/:id",
+    checkAuth(UserRole.USER),
+    validateZodSchema(SessionValidation.updateSessionStatusZodSchema),
+    SessionController.updateSessionStatus
+);
 
 //get all sessions route
 router.get("/",

@@ -54,6 +54,20 @@ const getASessionById = catchAsync(async (req: Request, res: Response) => {
     })
 });
 
+// session status update controller
+const updateSessionStatus = catchAsync(async (req: Request, res: Response) => {
+    const sessionId = req.params.id;
+    const { status } = req.body;
+
+    //update session status logic here
+    const result = await SessionService.updateSessionStatus(sessionId as string, status);
+    sendResponse(res, {
+        statusCode: httpStatus.OK,
+        success: true,
+        data: result,
+        message: "Session status updated successfully",
+    })
+});
 
 //delete session controller
 const deleteASession = catchAsync(async (req: Request, res: Response) => {
@@ -75,5 +89,6 @@ export const SessionController = {
     deleteASession,
     getAllSessions,
     addTeacherToSession,
-    getASessionById
+    getASessionById,
+    updateSessionStatus
 };
