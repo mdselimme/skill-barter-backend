@@ -54,6 +54,7 @@ const getASessionById = catchAsync(async (req: Request, res: Response) => {
     })
 });
 
+// session status update controller
 
 //delete session controller
 const deleteASession = catchAsync(async (req: Request, res: Response) => {
