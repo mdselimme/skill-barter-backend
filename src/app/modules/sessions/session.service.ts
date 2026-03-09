@@ -2,6 +2,7 @@ import { Prisma } from "../../../../generated/prisma";
 import ApiError from "../../utils/ApiError";
 import { prisma } from "../../utils/prisma";
 import httpStatus from "http-status";
+import { ISessionStatus } from "./session.interface";
 
 //create session service
 const createASession = async (payload: Prisma.BarterSessionCreateInput, userid: string) => {
@@ -197,10 +198,54 @@ const getASessionById = async (sessionId: string) => {
     return session;
 };
 
+// session status update service
+const updateSessionStatus = async (sessionId: string, status: ISessionStatus) => {
+    //check if session exists
+    const session = await prisma.barterSession.findUnique({
+        where: {
+            id: sessionId
+        }
+    });
+    if (!session) {
+        throw new ApiError(httpStatus.NOT_FOUND, "Session not found");
+    }
+
+    //update session status logic here
+    const result = await prisma.barterSession.update({
+        where: {
+            id: sessionId
+        },
+        data: {
+            status: status,
+        },
+        include: {
+            learnerSkill: true,
+            teacher: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    profileImg: true
+                }
+            },
+            teacherSkill: {
+                select: {
+                    id: true,
+                    name: true,
+                }
+            }
+        }
+    });
+    return result;
+};
+
+
+
 export const SessionService = {
     createASession,
     deleteASession,
     getAllSessions,
     addTeacherToSession,
-    getASessionById
+    getASessionById,
+    updateSessionStatus
 };
