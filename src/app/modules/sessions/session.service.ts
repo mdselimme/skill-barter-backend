@@ -218,20 +218,13 @@ const updateSessionStatus = async (sessionId: string, status: ISessionStatus) =>
         data: {
             status: status,
         },
-        include: {
-            learnerSkill: true,
-            teacher: {
+        select: {
+            status: true,
+            learner: {
                 select: {
                     id: true,
                     name: true,
                     email: true,
-                    profileImg: true
-                }
-            },
-            teacherSkill: {
-                select: {
-                    id: true,
-                    name: true,
                 }
             }
         }

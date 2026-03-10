@@ -729,3 +729,36 @@ Delete Sessions Response Body:
     "success": true
 }
 ```
+
+**6. Update Session Status**
+
+- PATCH http://localhost:5000/api/v1/session/update-status/:id
+
+- credentials: true
+
+- role: USER
+
+Update Session Status Request Body:
+
+```json
+{
+    "status": "ACCEPTED"
+}
+```
+
+Update Session Status Response Body:
+
+```json
+{
+    "statusCode": 200,
+    "data": {
+        "status": "ACCEPTED",
+        "learner": {
+            "id": "b9a33c34-ac8a-422f-9cb0-eac78ad5cf67",
+            "name": "Example User",
+            "email": "example@gmail.com"
+        }
+    },
+    "message": "Session status updated successfully",
+    "success": true
+}```
