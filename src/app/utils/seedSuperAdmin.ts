@@ -11,22 +11,22 @@ const seedSuperAdmin = async () => {
         const superAdminEmail = envVariables.SUPER_ADMIN.SUPER_ADMIN_EMAIL;
         const superAdminPassword = envVariables.SUPER_ADMIN.SUPER_ADMIN_PASS;
         const name = envVariables.SUPER_ADMIN.SUPER_ADMIN_NAME || "Super Admin";
-
+        //super admin email and password must be set in environment variables 
         if (!superAdminEmail || !superAdminPassword) {
             throw new Error("SUPER_ADMIN_EMAIL and SUPER_ADMIN_PASSWORD must be set in the environment variables.");
         }
-
+        // Check if super admin already exists
         const existingSuperAdmin = await prisma.user.findUnique({
             where: { email: superAdminEmail as string },
         });
-
+        // If super admin already exists skip seeding
         if (existingSuperAdmin) {
             console.log("Super admin already exists. Skipping seeding.");
             return;
         }
-
+        // Hash the super admin password before storing it in the database
         const hashedPassword = await bcrypt.hash(superAdminPassword as string, envVariables.PASSWORD_HASH_SALT);
-
+        // Create the super admin user in the database
         const createdSuperAdmin = await prisma.user.create({
             data: {
                 name: name,
