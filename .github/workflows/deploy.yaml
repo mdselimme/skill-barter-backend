@@ -65,11 +65,11 @@ jobs:
             --exclude='.github' \
             . $EC2_USER@$EC2_HOST:~/skill-barter-server/
 
-          # Install production dependencies on EC2
-          ssh $EC2_USER@$EC2_HOST "eval \"\$(fnm env)\" && fnm use 24.13.0 && cd ~/skill-barter-server && npm install --frozen-lockfile"
+           #Install dependencies
+           ssh $EC2_USER@$EC2_HOST "cd ~/skill-barter-server && npm ci"
 
-          # Stop existing PM2 process if it exists
-          ssh $EC2_USER@$EC2_HOST "eval \"\$(fnm env)\" && fnm use 24.13.0 && pm2 delete skill-barter-server || true"
+          # Stop old process
+          ssh $EC2_USER@$EC2_HOST "pm2 delete skill-barter-server || true"
 
-          # Start the application with PM2
-          ssh $EC2_USER@$EC2_HOST "eval \"\$(fnm env)\" && fnm use 24.13.0 && cd ~/skill-barter-server && pm2 start dist/server.js --name skill-barter-server"
+          # Start server
+          ssh $EC2_USER@$EC2_HOST "cd ~/skill-barter-server && pm2 start dist/server.js --name skill-barter-server"
