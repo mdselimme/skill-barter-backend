@@ -58,18 +58,18 @@ jobs:
           # Create deployment directory
           ssh $EC2_USER@$EC2_HOST "mkdir -p ~/skill-barter-server"
 
-          # Copy files to EC2 instance
+          # Copy project files
           rsync -avz \
             --exclude='.git' \
             --exclude='node_modules' \
             --exclude='.github' \
             . $EC2_USER@$EC2_HOST:~/skill-barter-server/
 
-           #Install dependencies
-           ssh $EC2_USER@$EC2_HOST "cd ~/skill-barter-server && npm ci"
+          # Install dependencies
+          ssh $EC2_USER@$EC2_HOST "cd ~/skill-barter-server && npm ci"
 
-          # Stop old process
+          # Stop previous app if running
           ssh $EC2_USER@$EC2_HOST "pm2 delete skill-barter-server || true"
 
-          # Start server
+          # Start app
           ssh $EC2_USER@$EC2_HOST "cd ~/skill-barter-server && pm2 start dist/server.js --name skill-barter-server"
