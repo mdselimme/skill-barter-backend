@@ -65,7 +65,6 @@ jobs:
             --exclude='.github' \
             . $EC2_USER@$EC2_HOST:~/skill-barter-server/
 
-
           # Install production dependencies on EC2
           ssh $EC2_USER@$EC2_HOST "eval \"\$(fnm env)\" && fnm use 24.13.0 && cd ~/skill-barter-server && npm install --frozen-lockfile"
 
