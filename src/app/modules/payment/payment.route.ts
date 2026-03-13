@@ -13,5 +13,10 @@ router.get("/",
     paymentController.getAllPayments
 );
 
+//get a single payment
+router.get("/:id",
+    paymentController.getSinglePayment
+);
+
 
 export const paymentRoutes = router;

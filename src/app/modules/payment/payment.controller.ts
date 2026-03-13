@@ -17,7 +17,25 @@ const getAllPayments = catchAsync(async (req: Request, res: Response) => {
 
 });
 
+// get a single payment
+const getSinglePayment = catchAsync(async (req: Request, res: Response) => {
+
+    const { id } = req.params;
+
+    sendResponse(res, {
+        success: true,
+        statusCode: HttpStatus.OK,
+        message: "Payment retrieved successfully",
+        data: {
+            payment: {
+                id
+            }
+        }
+    });
+});
+
 
 export const paymentController = {
-    getAllPayments
+    getAllPayments,
+    getSinglePayment
 };
