@@ -59,36 +59,18 @@ jobs:
           --exclude ".github" \
           ./ ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}:/home/${{ secrets.EC2_USER }}/skill-barter-server
 
-      - name: Install Dependencies & Restart App
+      - name: Deploy to EC2
         run: |
           ssh ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
 
           cd ~/skill-barter-server
 
-          # Load FNM
-          export FNM_DIR="$HOME/.fnm"
-          source $FNM_DIR/fnm.sh
-
-          # Install node if missing
-          fnm install 24
-          fnm use 24
-
-          # Install dependencies
           npm ci
-
-          # Generate prisma
           npx prisma generate
-
-          # Build project
           npm run build
 
-          # Install PM2 if not installed
-          npm install -g pm2
-
-          # Restart app
           pm2 delete skill-barter-server || true
           pm2 start dist/server.js --name skill-barter-server
-
           pm2 save
 
           EOF
