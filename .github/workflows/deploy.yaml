@@ -72,7 +72,7 @@ jobs:
 
           cd ~/skill-barter-server
 
-          npm ci
+          npm install
 
           npx prisma generate
 
