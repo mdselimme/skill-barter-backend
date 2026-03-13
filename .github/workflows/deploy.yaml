@@ -9,7 +9,7 @@ on:
       - main
 
 env:
-  NODE_VERSION: "24.13.0"
+  NODE_VERSION: "24"
 
 jobs:
   build:
@@ -65,13 +65,13 @@ jobs:
 
           cd ~/skill-barter-server
 
-          # Load NVM
-          export NVM_DIR="$HOME/.nvm"
-          source $NVM_DIR/nvm.sh
+          # Load FNM
+          export FNM_DIR="$HOME/.fnm"
+          source $FNM_DIR/fnm.sh
 
           # Install node if missing
-          fnm install 20
-          fnm use 20
+          fnm install 24
+          fnm use 24
 
           # Install dependencies
           npm ci
