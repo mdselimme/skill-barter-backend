@@ -4,6 +4,7 @@ import { AuthRoutes } from "../modules/auth/auth.route";
 import { sessionRoutes } from "../modules/sessions/session.route";
 import { SkillsRoutes } from "../modules/skills/skills.route";
 import { paymentRoutes } from "../modules/payment/payment.route";
+import { ReviewRoutes } from "../modules/review/review.route";
 
 
 
@@ -35,10 +36,10 @@ const moduleRoutes: IRoute[] = [
         path: "/review",
         route: ReviewRoutes
     },
-  {
-  path: "/payment",
+    {
+        path: "/payment",
         route: paymentRoutes
-  }
+    }
 ];
 
 moduleRoutes.forEach((route) => router.use(route.path, route.route));
