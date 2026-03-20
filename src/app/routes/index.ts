@@ -6,6 +6,7 @@ import { SkillsRoutes } from "../modules/skills/skills.route";
 import { paymentRoutes } from "../modules/payment/payment.route";
 
 
+
 interface IRoute {
     path: string;
     route: Router;
@@ -31,9 +32,13 @@ const moduleRoutes: IRoute[] = [
         route: SkillsRoutes
     },
     {
-        path: "/payment",
+        path: "/review",
+        route: ReviewRoutes
+    },
+  {
+  path: "/payment",
         route: paymentRoutes
-    }
+  }
 ];
 
 moduleRoutes.forEach((route) => router.use(route.path, route.route));
